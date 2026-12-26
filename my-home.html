@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1220" />
+    <title>3D Room · Hasan Firnas</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        height: 100dvh;
+        margin: 0;
+        color: #232825;
+        background: radial-gradient(ellipse at 50% 34%, #193346, #0b1220);
+        font:
+          15px/1.35 "Segoe UI",
+          sans-serif;
+        overflow: hidden;
+      }
+      canvas {
+        filter: drop-shadow(0 15px 15px #36291a1f);
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+        cursor: grab;
+        outline-offset: -3px;
+      }
+      .close canvas {
+        filter: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      header,
+      footer,
+      #loading,
+      #bubble {
+        position: fixed;
+        pointer-events: none;
+      }
+      header {
+        top: max(22px, env(safe-area-inset-top));
+        left: clamp(18px, 3vw, 54px);
+        mix-blend-mode: normal;
+      }
+      .info {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #ecf7ff;
+      }
+      time {
+        font-variant-numeric: tabular-nums;
+      }
+      .info:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #79e4cc;
+      }
+      footer {
+        bottom: max(22px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        text-align: center;
+        max-width: 100%;
+      }
+      #hint {
+        font-size: 13px;
+        margin: 0 auto 12px;
+        color: #bfccda;
+        width: fit-content;
+        border-radius: 20px;
+        padding: 5px 12px;
+      }
+      nav {
+        display: inline-flex;
+        gap: 3px;
+        background: #202421f5;
+        box-shadow: 0 6px 24px #171d1e24;
+        border-radius: 34px;
+        padding: 6px;
+        pointer-events: auto;
+        border: 1px solid #ffffff30;
+      }
+      button {
+        background: none;
+        border: none;
+        color: white;
+        font:
+          600 14px/1 "Segoe UI",
+          sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 28px;
+        padding: 0 17px;
+        height: 44px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #ffffff20;
+      }
+      button[aria-pressed="true"] {
+        background: #f6f4eb;
+        color: #1c231f;
+      }
+      button:focus-visible {
+        outline: 3px solid #f7b87d;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.65;
+      }
+      #reset {
+        padding: 0;
+        width: 44px;
+      }
+      #bubble {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -100%);
+        padding: 12px 18px;
+        background: #fffdf7;
+        border-radius: 20px;
+        box-shadow: 0 4px 18px #02121f33;
+        font-weight: 600;
+        text-align: center;
+        width: max-content;
+        max-width: 90vw;
+      }
+      body:has(#loading:not([hidden])) :is(.info, footer) { display: none; }
+      #loading {
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        color: #ecf7ff;
+        text-align: center;
+        font-weight: 500;
+        width: min(90vw, 340px);
+      }
+      #loading svg { display: block; margin: 0 auto 18px; width: 108px; height: 96px; color: #79e4cc; }
+      #loading path { stroke-dasharray: 1; animation: build-room 2.8s ease-in-out infinite; }
+      #loading path:nth-child(2) { animation-delay: .28s; }
+      #loading path:nth-child(3) { animation-delay: .56s; stroke: #fff; }
+      @keyframes build-room {
+        0% { stroke-dashoffset: 1; opacity: 0; }
+        40%, 75% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      .load-label {
+        display: inline-flex;
+        align-items: baseline;
+        padding: 11px 20px;
+        border: 1px solid #79e4cc80;
+        border-radius: 32px;
+        background: #0b182bcc;
+        box-shadow: 0 6px 24px #04101e40;
+      }
+      .load-label i {
+        width: 4px;
+        height: 4px;
+        margin-left: 4px;
+        border-radius: 50%;
+        background: #79e4cc;
+        animation: dot-hop 1.15s ease-in-out infinite;
+      }
+      .load-label i:nth-child(2) { animation-delay: .15s; }
+      .load-label i:nth-child(3) { animation-delay: .3s; }
+      @keyframes dot-hop {
+        0%, 55%, 100% { transform: translateY(0); opacity: .55; }
+        27% { transform: translateY(-6px); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loading path, .load-label i { animation: none; }
+      }
+      #bubble:empty {
+        display: none;
+      }
+      #bubble:after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        transform: rotate(45deg);
+        background: inherit;
+      }
+      .close header,
+      .close #hint {
+        background: #0b1220eb;
+        padding: 8px 14px;
+        border-radius: 20px;
+      }
+      @media (max-width: 620px) {
+        button {
+          font-size: 13px;
+          padding: 0 12px;
+        }
+        button:not(#reset) svg {
+          display: none;
+        }
+        #hint {
+          font-size: 12px;
+        }
+        footer {
+          bottom: max(14px, env(safe-area-inset-bottom));
+        }
+      }
+      @media (max-height: 510px) {
+        #hint,
+        footer {
+          bottom: 7px;
+        }
+        header {
+          top: 8px;
+        }
+        button {
+          height: 36px;
+        }
+        nav {
+          padding: 3px;
+        }
+      }
+      .dev header {
+        top: 86px;
+        left: 22px;
+      }
+      .dev #bubble {
+        z-index: 2;
+      }
+      #preview {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(1060px, 96vw);
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 17px 10px 11px;
+        color: #f6f5ed;
+        background: #202521f7;
+        box-shadow: 0 4px 18px #161b1921;
+        border: 1px solid #ffffff37;
+        border-radius: 18px;
+        z-index: 4;
+        color-scheme: dark;
+        font:
+          13px "Segoe UI",
+          sans-serif;
+      }
+      #preview .controls {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      #preview input:not([type="range"]),
+      #preview button,
+      #preview select {
+        background: #ffffff10;
+        border: 1px solid #ffffff12;
+        font:
+          600 13px "Segoe UI",
+          sans-serif;
+        color: inherit;
+        padding: 0 9px;
+        height: 36px;
+        border-radius: 9px;
+        min-width: 0;
+      }
+      #preview select option {
+        background: #202521;
+      }
+      #preview button:hover,
+      #preview button[aria-expanded="true"] {
+        background: #ffffff27;
+      }
+      #preview button[aria-pressed="true"] {
+        background: #cdedbc;
+        color: #1c281b;
+      }
+      #preview #play {
+        width: 34px;
+      }
+      #preview .track {
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        display: grid;
+        gap: 1px;
+      }
+      #timeline {
+        margin: 0;
+        cursor: ew-resize;
+        width: 100%;
+        border-radius: 8px;
+        appearance: none;
+        height: 12px;
+        background: linear-gradient(
+          90deg,
+          #677597 18%,
+          #f4b377 27%,
+          #a8dae4 39% 69%,
+          #e59669 76%,
+          #686286 86%
+        );
+        touch-action: none;
+      }
+      #timeline::-webkit-slider-thumb {
+        appearance: none;
+        width: 6px;
+        height: 21px;
+        border-radius: 4px;
+        background: white;
+        box-shadow: 0 0 3px #0009;
+      }
+      .ticks {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #c3c8c3;
+        margin-top: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      #wardrobe:not([hidden]) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 12px;
+        position: absolute;
+        top: calc(100% + 9px);
+        right: 0;
+        background: #202521fa;
+        padding: 18px;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px #10111333;
+        max-height: calc(100dvh - 144px);
+        overflow: auto;
+      }
+      #wardrobe label {
+        display: contents;
+      }
+      #wardrobe strong {
+        font-size: 16px;
+      }
+      #wardrobe #automatic {
+        justify-self: end;
+      }
+      @media (max-width: 790px) {
+        #preview {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+          padding: 9px;
+          width: min(96vw, 505px);
+        }
+        #preview .controls {
+          min-width: 0;
+          gap: 4px;
+          justify-content: space-between;
+        }
+        #preview .controls button {
+          flex: none;
+        }
+        #preview .track {
+          width: 100%;
+          padding: 0 5px;
+        }
+        #preview input:not([type="range"]),
+        #preview button {
+          font-size: 12px;
+          padding: 0 4px;
+          height: 31px;
+        }
+        #preview #date {
+          width: 120px;
+        }
+        #preview #clock {
+          width: 103px;
+        }
+        #preview svg {
+          display: none;
+        }
+        .dev header {
+          top: 123px;
+          left: 14px;
+        }
+        .dev.close header {
+          top: 116px;
+        }
+      }
+      @media (max-width: 388px) {
+        #preview input:not([type="range"]), #preview button {
+          font-size: 11px;
+          padding-inline: 2px;
+        }
+        #preview #play {width: 27px}
+        #preview #clock {width: 92px}
+        #preview #date {width: 109px}
+      }
+      @media (max-height: 600px) {
+        .dev header,.dev.close header {
+          top: 104px;
+          left: 12px;
+        }
+        .dev header .info {
+          display: none;
+        }
+        #preview {
+          top: 4px;
+        }
+      }
+    </style>
+  <meta name="robots" content="noindex"></head>
+  <body>
+    <!-- If you came here to see what I look like, my face has filed an appeal. -->
+    <canvas
+      tabindex="0"
+      aria-label="3D room. Drag to rotate. Scroll to zoom. Press Enter to greet Hasan."
+    ></canvas>
+    <!-- The room is fictional. In real life that chair is holding three days of laundry. -->
+    <header><a style="pointer-events:auto;color:#79e4cc;text-decoration:none;font-size:14px;display:inline-block;padding:6px 0" href="index.html">← Portfolio</a>
+      <div class="info">
+        <time></time>
+      </div>
+    </header>
+    <div role="status" id="loading">
+      <svg viewBox="0 0 108 96" aria-hidden="true">
+        <path pathLength="1" d="M6 65 54 42 102 65 54 89Z M22 73 70 50 M38 81 86 58 M22 57 70 81 M38 50 86 73"/>
+        <path pathLength="1" d="M6 65V29L54 6 102 29V65 M54 6V42"/>
+        <path pathLength="1" d="M26 51 56 37 75 46 45 60Z M26 51V64 M45 60V73 M75 46V59 M38 42V29L55 21V34Z M47 38V43"/>
+      </svg>
+      <span class="load-label">Building the room<i></i><i></i><i></i></span>
+    </div>
+    <div role="status" id="bubble"></div>
+    <footer>
+      <p id="hint">Drag to orbit · Scroll to zoom · Tap Hasan to say hi</p>
+      <nav aria-label="Camera">
+        <button id="free" aria-pressed="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="11"
+              ry="5"
+              transform="rotate(-32 12 12)"
+            /></svg
+          >Free mode
+        </button>
+        <button id="center" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 12q10-15 20 0-10 15-20 0Z" />
+            <circle cx="12" cy="12" r="3" /></svg
+          >Center view
+        </button>
+        <button id="reset" aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+          </svg>
+        </button>
+      </nav>
+    </footer>
+    <script>
+      window.DEV_MODE = false;
+    </script>
+    <!-- Fictional outfits. Somehow this guy still takes 20 minutes to pick a black tee. -->
+    <script defer onerror="document.getElementById('loading').textContent='Room unavailable. Please reload.'" src="./public/hasan.js"></script>
+    <!-- The schedule is made up. The tabs I forgot to close are very real. -->
+    <script defer onerror="document.getElementById('loading').textContent='Room unavailable. Please reload.'" src="./public/room.js"></script>
+  </body>
+</html>

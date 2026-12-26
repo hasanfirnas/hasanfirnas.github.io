@@ -1,0 +1,316 @@
+{
+  "_comment": "Hey, JSON detective! ChatGPT made up this test data to see how the room works. This definitely isn't my real routine. Even my avatar has a better sleep schedule than I do. Thanks for stopping by!",
+  "wardrobe": {
+    "tops": [
+      "slate",
+      "black",
+      "ivory",
+      "dark-shirt",
+      "cream-shirt",
+      "rider",
+      "wine",
+      "sage-shirt",
+      "pinstripe-shirt",
+      "black",
+      "slate"
+    ],
+    "trousers": [
+      "black",
+      "grey",
+      "denim",
+      "black",
+      "grey"
+    ],
+    "shoes": [
+      "sneaker",
+      "navy",
+      "boot"
+    ],
+    "watches": [
+      "black"
+    ],
+    "glasses": true,
+    "earbudsDuring": [],
+    "sleepwear": {
+      "top": "black",
+      "trousers": "grey"
+    }
+  },
+  "lighting": {
+    "midnight": {
+      "sky": "night",
+      "windowLight": 0.09,
+      "curtainsOpen": 0,
+      "tubeLight": 0.77,
+      "bedLamp": 0,
+      "screens": true
+    },
+    "sleep": {
+      "sky": "night",
+      "windowLight": 0.18,
+      "curtainsOpen": 0,
+      "tubeLight": 0,
+      "bedLamp": 0,
+      "screens": false
+    },
+    "sunrise": {
+      "sky": "dawn",
+      "windowLight": 0.64,
+      "curtainsOpen": 0,
+      "tubeLight": 0,
+      "bedLamp": 0,
+      "screens": false
+    },
+    "day": {
+      "sky": "day",
+      "windowLight": 1,
+      "curtainsOpen": 1,
+      "tubeLight": 0,
+      "bedLamp": 0,
+      "screens": true
+    },
+    "sunset": {
+      "sky": "dusk",
+      "windowLight": 0.63,
+      "curtainsOpen": 1,
+      "curtainsAtEnd": 0,
+      "tubeLight": 0,
+      "bedLamp": 0,
+      "screens": true
+    },
+    "warm": {
+      "sky": "night",
+      "windowLight": 0.08,
+      "curtainsOpen": 0,
+      "tubeLight": 1,
+      "bedLamp": 0,
+      "screens": true
+    },
+    "lampOnly": {
+      "sky": "night",
+      "windowLight": 0.05,
+      "curtainsOpen": 0,
+      "tubeLight": 0,
+      "bedLamp": 1,
+      "screens": false
+    },
+    "morningSleep": {
+      "sky": "day",
+      "windowLight": 1,
+      "curtainsOpen": 0,
+      "tubeLight": 0,
+      "bedLamp": 0,
+      "screens": false
+    },
+    "wake": {
+      "sky": "day",
+      "windowLight": 1,
+      "curtainsOpen": 0,
+      "tubeLight": 0,
+      "bedLamp": 0,
+      "screens": true,
+      "curtainsAtEnd": 1
+    },
+    "lateFilm": {
+      "sky": "night",
+      "windowLight": 0.05,
+      "curtainsOpen": 0,
+      "tubeLight": 0,
+      "bedLamp": 1,
+      "screens": true
+    }
+  },
+  "schedule": [
+    {
+      "from": "00:00",
+      "lighting": "lateFilm",
+      "weekday": "chairPhone",
+      "weekend": "bedSit"
+    },
+    {
+      "from": "00:30",
+      "lighting": "lateFilm",
+      "weekday": "movie",
+      "weekend": "movie"
+    },
+    {
+      "from": "01:30",
+      "lighting": "lampOnly",
+      "weekday": "bedPhone",
+      "weekend": "bedPhone"
+    },
+    {
+      "from": "02:00",
+      "lighting": "sleep",
+      "weekday": "sleep",
+      "weekend": "sleep"
+    },
+    {
+      "from": "06:00",
+      "lighting": "sunrise",
+      "weekday": "sleep",
+      "weekend": "sleep"
+    },
+    {
+      "from": "07:30",
+      "lighting": "morningSleep",
+      "weekday": "sleep",
+      "weekend": "sleep"
+    },
+    {
+      "from": "10:00",
+      "lighting": "wake",
+      "weekday": "bedSit",
+      "weekend": "bedSit"
+    },
+    {
+      "from": "10:10",
+      "lighting": "day",
+      "weekday": "bedSit",
+      "weekend": "bedSit"
+    },
+    {
+      "from": "10:30",
+      "lighting": "day",
+      "weekday": "chairPhone",
+      "weekend": [
+        "bedSit",
+        "movie"
+      ]
+    },
+    {
+      "from": "11:00",
+      "lighting": "day",
+      "weekday": "work",
+      "weekend": [
+        "movie",
+        "work"
+      ]
+    },
+    {
+      "from": "12:00",
+      "lighting": "day",
+      "weekday": [
+        "office",
+        "work"
+      ],
+      "weekend": "chairPhone"
+    },
+    {
+      "from": "12:30",
+      "lighting": "day",
+      "weekday": "work",
+      "weekend": "game"
+    },
+    {
+      "from": "14:00",
+      "lighting": "day",
+      "weekday": [
+        "work",
+        "office"
+      ],
+      "weekend": [
+        "work",
+        "game",
+        "movie"
+      ]
+    },
+    {
+      "from": "15:30",
+      "lighting": "day",
+      "weekday": "walk",
+      "weekend": "walk"
+    },
+    {
+      "from": "15:35",
+      "lighting": "day",
+      "weekday": "chairPhone",
+      "weekend": "bedSit"
+    },
+    {
+      "from": "16:00",
+      "lighting": "day",
+      "weekday": "work",
+      "weekend": [
+        "movie",
+        "work"
+      ]
+    },
+    {
+      "from": "17:00",
+      "lighting": "day",
+      "weekday": "office",
+      "weekend": "chairPhone"
+    },
+    {
+      "from": "17:30",
+      "lighting": "sunset",
+      "weekday": "office",
+      "weekend": "movie"
+    },
+    {
+      "from": "18:00",
+      "lighting": "sunset",
+      "weekday": "call",
+      "weekend": "movie"
+    },
+    {
+      "from": "19:00",
+      "lighting": "warm",
+      "weekday": "call",
+      "weekend": "movie"
+    },
+    {
+      "from": "20:30",
+      "lighting": "warm",
+      "weekday": [
+        "office",
+        "movie"
+      ],
+      "weekend": "chairPhone"
+    },
+    {
+      "from": "21:00",
+      "lighting": "warm",
+      "weekday": "work",
+      "weekend": "movie"
+    },
+    {
+      "from": "21:35",
+      "lighting": "warm",
+      "weekday": [
+        "office",
+        "work"
+      ],
+      "weekend": "movie"
+    },
+    {
+      "from": "22:00",
+      "lighting": "warm",
+      "weekday": "work",
+      "weekend": [
+        "work",
+        "game",
+        "movie"
+      ]
+    },
+    {
+      "from": "23:15",
+      "lighting": "lateFilm",
+      "weekday": "movie",
+      "weekend": "chairPhone"
+    },
+    {
+      "from": "23:30",
+      "lighting": "lateFilm",
+      "weekday": "movie",
+      "weekend": "bedSit"
+    }
+  ],
+  "outings": {
+    "from": "16:00",
+    "until": "23:30",
+    "probability": 0.43,
+    "seed": 681
+  }
+}
