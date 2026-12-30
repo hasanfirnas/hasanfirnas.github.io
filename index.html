@@ -666,7 +666,7 @@ html.no-icons .bdl i:before{content:'↓'}
   font:500 14px/1.4 var(--f);color:var(--tx)
 }
 #hello [hidden]{display:none}
-#hello :is(button,a,input){font:inherit;color:inherit;border:0;background:none}
+#hello :is(button,a,textarea){font:inherit;color:inherit;border:0;background:none}
 #hello :is(button,a){cursor:pointer;touch-action:manipulation}
 #hello :focus-visible{outline:2px solid #99cfff;outline-offset:2px}
 #hello #visitor{
@@ -679,7 +679,7 @@ html.no-icons .bdl i:before{content:'↓'}
 }
 #hello:not(.open) #visitor{
   position:absolute;bottom:0;left:0;width:calc(.72 * var(--size));height:calc(1.21 * var(--size));
-  transform:translateX(-115%);transition:transform .27s ease-out!important
+  transform:translateX(-165%);transition:transform .27s ease-out!important
 }
 #hello:not(.open) #visitor::before{
   left:-9%;width:160%;height:190%;background-position:0 0
@@ -696,32 +696,43 @@ html.no-icons .bdl i:before{content:'↓'}
 }
 #greeting{
   pointer-events:auto;position:absolute;bottom:calc(100% + 9px);left:var(--inset);
-  width:min(218px,calc(100vw - var(--inset) - 12px));padding:13px;
-  background:#14233b;border:1px solid #80bfff52;border-radius:18px;
-  box-shadow:0 8px 30px #0005;cursor:auto
+  width:min(310px,calc(100vw - var(--inset) - 12px));padding:14px;
+  background:linear-gradient(155deg,#192f4d,#122139 80%);border:1px solid #80bfff52;border-radius:19px;
+  box-shadow:0 10px 32px #030d2070,inset 0 1px #ffffff09;cursor:auto
 }
 #greeting::after{
   content:"";position:absolute;left:25px;bottom:-7px;width:12px;height:12px;
-  transform:rotate(45deg);background:#14233b;border:solid #80bfff52;border-width:0 1px 1px 0
+  transform:rotate(45deg);background:#122139;border:solid #80bfff52;border-width:0 1px 1px 0
 }
 #hello #dismiss{position:absolute;top:0;right:0;width:38px;height:38px;color:#b6c9e2;font-size:20px}
-#hello #line{padding-right:19px;font-weight:650;margin-bottom:10px;text-wrap:balance}
+#hello #line{padding-right:24px;font-weight:650;font-size:15px;margin-bottom:11px;text-wrap:balance}
 #hello form,#invitation{display:flex;align-items:center;gap:8px}
-#hello form{padding:3px 3px 3px 11px;background:#091325;border:1px solid #89bdff38;border-radius:12px}
-#hello form:focus-within{border-color:var(--a2)}
-#hello input{min-width:0;width:100%;font-size:16px;outline:0;cursor:text}
+#hello form{align-items:flex-end;padding:4px 4px 4px 12px;background:#09162b;border:1px solid #89bdff52;border-radius:14px;gap:6px}
+#hello form:focus-within{border-color:#8ecaff;box-shadow:0 0 0 3px #79bfff1c}
+#hello textarea{flex:1;min-width:0;width:100%;font-size:16px;line-height:22px;padding:9px 0;
+  height:40px;max-height:var(--reply-height,196px);resize:none;outline:0;cursor:text!important;
+  color:#f5f9ff;caret-color:#93caff;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#567eac transparent;overflow-wrap:anywhere}
+#hello textarea::placeholder{color:#a8bdd9;opacity:1;font-size:14px}
+#hello .reply-details{display:flex;align-items:center;gap:7px;margin:6px 0 -5px;
+  min-height:30px;cursor:pointer;color:#c2d6f1;font-size:12px;line-height:1.35}
+#hello .reply-details input{flex:none;width:16px;height:16px;accent-color:#93caff;cursor:pointer}
+#hello form[hidden] + .reply-details{display:none}
+#hello #remaining:not([hidden]){display:block;margin-top:7px;font-size:11px;text-align:right;color:#c2d6f1;font-variant-numeric:tabular-nums}
 #hello form button,#invitation a{
   background:#93caff;color:#091729;border-radius:9px;display:grid;place-items:center;
   min-height:36px;min-width:36px;font-weight:700
 }
-#hello form button{font-size:21px}
+#hello form button{width:40px;height:40px;border-radius:11px;cursor:pointer;flex-shrink:0}
+#hello form button:disabled{background:#294360;color:#9eb5cf;cursor:default}
+#hello form button:enabled:hover{background:#b3dbff}
+#hello form svg{width:21px;height:21px}
 #invitation a{padding:0 14px}
 #hello #later{font-size:13px;color:#c1d5ef;min-height:36px;flex:1}
-@media(max-height:420px){
-  #hello{--size:59px}
-  #greeting{bottom:12px;left:calc(var(--inset) + 68px);max-width:calc(100vw - 100px)}
-  #greeting::after{display:none}
-}
+#hello.compact #greeting{bottom:8px;max-height:var(--panel-height);overflow:auto;overscroll-behavior:contain}
+#hello.compact #greeting::after{display:none}
+#hello.compact #visitor{visibility:hidden}
+@media(max-width:355px){#hello textarea::placeholder{font-size:13px}}
 /* Mirror the actor and its entrance, keeping the dialogue readable. */
 #hello.right{left:auto;right:0;--inset:max(12px,env(safe-area-inset-right));padding-inline:var(--inset) 0;transform:scaleX(-1)}
 #hello.right #greeting{transform:scaleX(-1)}
@@ -1115,10 +1126,13 @@ html.no-icons .bdl i:before{content:'↓'}
   <div id="greeting" hidden>
     <button type="button" id="dismiss" aria-label="Close greeting">×</button>
     <p id="line" aria-live="polite">Hello, you!</p>
-    <form autocomplete="off">
-      <input aria-label="Your reply to Hasan" maxlength="120" enterkeyhint="send" value="Hey;" placeholder="Say hi…" required>
-      <button type="submit" aria-label="Send greeting">↑</button>
+    <form id="reply" autocomplete="off">
+      <textarea rows="1" aria-label="Your reply to Hasan" maxlength="2000" placeholder="What’s on your mind?" required></textarea>
+      <button type="submit" aria-label="Send greeting" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+      </button>
     </form>
+    <span id="remaining" hidden></span>
     <div id="invitation" hidden>
       <a href="my-home.html" aria-label="Okay, visit Hasan’s 3D workspace">Okay →</a>
       <button type="button" id="later">Maybe later</button>
@@ -1217,28 +1231,160 @@ document.querySelectorAll('.nd').forEach(d=>d.addEventListener('click',()=>goTo(
 document.getElementById('explore-btn').addEventListener('click',()=>goTo(1,1));
 document.getElementById('down-btn').addEventListener('click',()=>goTo(1,1));
 
-// Local greeting. The reply is never sent or stored.
+// Only Send posts a greeting. Room navigation never waits for a receipt.
 (() => {
   const corner = document.getElementById('hello');
   const avatar = corner.querySelector('#visitor');
   const panel = corner.querySelector('#greeting');
   const line = corner.querySelector('#line');
   const form = corner.querySelector('form');
-  const input = form.querySelector('input');
+  const input = form.querySelector('textarea');
+  const submit = form.querySelector('button');
+  const expiryKey = 'hasan.greeting.shareUntil';
+  const visitorKey = 'hasan.greeting.visitor';
+  const remaining = corner.querySelector('#remaining');
+  const prompts = ['What’s on your mind?', 'Anything to say?', 'Got a question?', 'What’s new with you?', 'What are you up to?'];
+  let lastPrompt = '';
   const invitation = corner.querySelector('#invitation');
+  const endpoint = 'https://script.google.com/macros/s/AKfycbxw1KC3H6TOBr2TC9qfhg-j4tyKTZwB9pMkWijKnO94Lr6X76FeOzVqKPMWp4Ysp2xrNw/exec';
+  const previewInbox = location.hostname === '127.0.0.1' && new URLSearchParams(location.search).has('inbox');
+  function plainText(value, limit) {
+    return value.normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g,' ')
+      .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu, '')
+      .trim().slice(0,limit).replace(/[\uD800-\uDBFF]$/, '');
+  }
+
+  async function deviceName() {
+    const ua = navigator.userAgent;
+    if (/iPhone/.test(ua)) return 'iPhone';
+    if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (!/Android/.test(ua)) return /Mobi/.test(ua) ? 'Mobile' : 'Desktop';
+    try {
+      const hints = await Promise.race([
+        navigator.userAgentData?.getHighEntropyValues?.(['model']),
+        new Promise(resolve => setTimeout(resolve, 200))
+      ]);
+      const model = plainText(hints?.model || '', 90);
+      if (model) return /^SM-/i.test(model) ? 'Samsung ' + model : model;
+    } catch { /* Model unavailable on this device. */ }
+    return 'Android';
+  }
+
+  function visitorId() {
+    const id = 'HF-' + crypto.randomUUID().replace(/-/g,'').slice(0,16).toUpperCase();
+    try {
+      const previous = localStorage.getItem(visitorKey);
+      if (Number(localStorage.getItem(expiryKey)) > Date.now() && /^HF-[0-9A-F]{16}$/.test(previous)) return previous;
+      localStorage.setItem(visitorKey,id);
+      localStorage.setItem(expiryKey,String(Date.now()+30*86400000));
+    } catch { /* With storage disabled this ID only identifies this reply. */ }
+    return id;
+  }
+
+  function browserInfo() {
+    // These are self-reported strings. Reduced user agents may omit the actual version.
+    const agent = plainText(navigator.userAgent,512);
+    const os = agent.match(/(?:Android|Windows NT|Mac OS X|(?:iPhone |CPU )?OS) [\d._]+|CrOS \S+ [\d.]+/i)?.[0]
+      ?.replace(/_/g,'.').replace(/^(?:iPhone |CPU )?OS /,'iOS ') ||
+      (/Linux/.test(agent) ? 'Linux' : '') || navigator.userAgentData?.platform || navigator.platform || 'Unknown';
+    const engines = [
+      ['Edge',/(?:Edg|EdgiOS|EdgA)\/([\d.]+)/], ['Opera',/OPR\/([\d.]+)/],
+      ['Samsung Internet',/SamsungBrowser\/([\d.]+)/], ['Firefox',/(?:Firefox|FxiOS)\/([\d.]+)/],
+      ['Chrome',/(?:Chrome|CriOS)\/([\d.]+)/], ['Safari',/Version\/([\d.]+).*Safari/]
+    ];
+    for (const [name, pattern] of engines) {
+      const match = agent.match(pattern);
+      if (match) return {agent, os, browser:name + ' ' + match[1]};
+    }
+    return {agent, os, browser:'Unknown'};
+  }
+
+  // Only a submitted reply with sharing enabled starts a GeoJS lookup.
+  function startLookup() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),1500);
+    const geo = {ip:'',city:'',region:'',country:'',isp:'',timezone:''};
+    const data = {device:'',geo};
+    const where = fetch('https://get.geojs.io/v1/ip/geo.json', {
+      signal:controller.signal, credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
+    }).then(async response => {
+      if (!response.ok) return;
+      const result = await response.json();
+      for (const field of Object.keys(geo)) {
+        const value = field === 'isp' ? result.organization_name || result.organization : result[field];
+        if (typeof value === 'string') geo[field] = plainText(value,100).replace(/\n/g,' ');
+      }
+    }).catch(() => {}).finally(() => clearTimeout(timer));
+    const device = deviceName().then(name => {data.device = name;});
+    return {controller,data,ready:Promise.allSettled([where,device])};
+  }
+
+  async function post(payload) {
+    const body = JSON.stringify(payload);
+    const response = await fetch(endpoint, {
+      method:'POST', headers:{'Content-Type':'text/plain'}, body,
+      credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
+    });
+    const receipt = await response.json();
+    if (!response.ok || !receipt.ok || receipt.id !== payload.id) throw Error('No receipt');
+  }
+  async function deliver(message) {
+    const payload = {version:2,id:crypto.randomUUID(),message};
+    const pending = startLookup();
+    const info = {...browserInfo(),visitor:visitorId(),share:true};
+    // A same-tab room visit can happen before the lookup finishes. Start the
+    // keepalive POST synchronously on page exit with whatever is available.
+    return new Promise((resolve,reject) => {
+      let sent = false;
+      const flush = () => {
+        if (sent) return;
+        sent = true;
+        invitation.querySelector('a').removeEventListener('click',flush);
+        window.removeEventListener('pagehide',flush);
+        document.removeEventListener('visibilitychange',onVisibility);
+        pending.controller.abort();
+        post({...payload,...info,...pending.data}).then(resolve,reject);
+      };
+      const onVisibility = () => {if (document.hidden) flush();};
+      invitation.querySelector('a').addEventListener('click',flush);
+      window.addEventListener('pagehide',flush);
+      document.addEventListener('visibilitychange',onVisibility);
+      pending.ready.then(flush);
+    });
+  }
   let dismissed = false;
   const delay = (min, max) => min + Math.random() * (max - min);
   let timer;
 
-  // Some mobile browsers shrink only the visual viewport for the keyboard.
+  function resizeReply() {
+    if (form.hidden || panel.hidden) return;
+    const scroll = input.scrollTop;
+    input.style.height = 'auto';
+    input.style.height = Math.max(40,input.scrollHeight) + 'px';
+    input.scrollTop = input.selectionEnd === input.value.length ? input.scrollHeight : scroll;
+    submit.disabled = !plainText(input.value,input.maxLength);
+    const left = input.maxLength - input.value.length;
+    remaining.hidden = left > 200;
+    if (!remaining.hidden) remaining.textContent = left + ' characters left';
+  }
   function fitKeyboard() {
     const view = window.visualViewport;
-    const offset = view && view.scale === 1 && !panel.hidden
-      ? Math.max(0, innerHeight - view.height - view.offsetTop) : 0;
+    const height = view?.height || innerHeight;
+    const offset = view && !panel.hidden ? Math.max(0,innerHeight - height - view.offsetTop) : 0;
+    const compact = !panel.hidden && height < 465;
     corner.style.bottom = offset + 'px';
+    corner.classList.toggle('compact',compact);
+    corner.style.setProperty('--panel-height',Math.max(100,height - 16) + 'px');
+    const reserved = compact ? 146 : avatar.offsetHeight + 172;
+    corner.style.setProperty('--reply-height',Math.max(40,Math.min(218,height-reserved)) + 'px');
+    resizeReply();
   }
   window.visualViewport?.addEventListener('resize', fitKeyboard);
   window.visualViewport?.addEventListener('scroll', fitKeyboard);
+  window.addEventListener('resize',fitKeyboard);
+  for (const type of ['wheel','touchstart','touchend']) {
+    panel.addEventListener(type,e=>e.stopPropagation(),{passive:true});
+  }
 
   function schedule(wait = delay(12000, 22000)) {
     clearTimeout(timer);
@@ -1247,8 +1393,8 @@ document.getElementById('down-btn').addEventListener('click',()=>goTo(1,1));
     timer = setTimeout(() => {
       corner.classList.toggle('right', Math.random() < 0.5);
       corner.classList.add('peek');
-      timer = setTimeout(() => schedule(), delay(2000, 4000));
-    }, wait);
+      if (!previewInbox) timer = setTimeout(() => schedule(), delay(2000, 4000));
+    }, previewInbox ? 450 : wait);
   }
 
   function close() {
@@ -1271,18 +1417,31 @@ document.getElementById('down-btn').addEventListener('click',()=>goTo(1,1));
     avatar.setAttribute('aria-expanded', 'true');
     avatar.setAttribute('aria-label', 'Close greeting');
     line.textContent = 'Hello, you!';
+    const choices = prompts.filter(prompt => prompt !== lastPrompt);
+    lastPrompt = choices[Math.floor(Math.random()*choices.length)];
+    input.placeholder = lastPrompt;
+    form.reset();
     panel.hidden = form.hidden = false;
-    fitKeyboard();
     invitation.hidden = true;
+    fitKeyboard();
     if (e.detail === 0) input.focus({preventScroll:true});
   });
-  input.addEventListener('focus', () => input.select());
+  input.addEventListener('input',resizeReply);
+  input.addEventListener('keydown',e=>{
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.shiftKey) return;
+    if (matchMedia('(pointer: coarse)').matches && !e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    if (!submit.disabled && !e.repeat) form.requestSubmit();
+  });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!input.value.trim()) return input.focus();
+    if (panel.hidden || form.hidden) return;
+    const message = plainText(input.value, input.maxLength);
+    if (!message) return input.focus();
+    void deliver(message).catch(() => console.warn('Greeting delivery unconfirmed.'));
     form.reset();
-    form.hidden = true;
-    line.textContent = 'Want to see what I’m up to? 👀';
+    form.hidden = remaining.hidden = true;
+    line.textContent = 'Okay, want to see what I’m up to? 👀';
     invitation.hidden = false;
     invitation.querySelector('a').focus({preventScroll:true});
   });
